@@ -1,4 +1,19 @@
 function Home() {
+  const handleShare = () => {
+    const portfolioLink = "https://rahulsimhachalam4360-maker.github.io/rahul-portfolio/";
+
+    if (navigator.share) {
+      navigator.share({
+        title: "Rahul Simhachalam Portfolio",
+        text: "Check out my developer portfolio 🚀",
+        url: portfolioLink,
+      });
+    } else {
+      navigator.clipboard.writeText(portfolioLink);
+      alert("✅ Portfolio link copied to clipboard!");
+    }
+  };
+
   return (
     <section className="home">
       <h1>Hi, I'm Rahul Simhachalam 👋</h1>
@@ -23,6 +38,11 @@ function Home() {
         <a href="/resume.docx" download className="btn btn-secondary">
           🧾 Download Word
         </a>
+
+        {/* 👇 New Share Button */}
+        <button onClick={handleShare} className="btn btn-success">
+          🔗 Share Portfolio
+        </button>
       </div>
     </section>
   );
